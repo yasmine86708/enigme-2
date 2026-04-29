@@ -11,10 +11,10 @@ typedef struct {
     SDL_Rect pos_pieces[9];      
     SDL_Rect pos_correctes[9];   
     int piece_selectionnee;      
-    int etat;                    // 0: en cours, 1: win, -1: lose
+    int etat;                    
     Uint32 temps_debut;          
     Uint32 duree_max;            
-    Mix_Music *bgm;              // هذي هي اللي ناقصة في الكود متاعك
+    Mix_Music *bgm;              
 } Enigme;
 
 void init_enigme(Enigme *e, SDL_Renderer *renderer);

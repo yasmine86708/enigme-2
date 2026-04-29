@@ -2,7 +2,7 @@
 #include <time.h>
 #include <stdlib.h>
 
-// دالة نزع الخلفية البيضاء
+
 SDL_Texture* load_texture_transparent(const char* path, SDL_Renderer* ren) {
     SDL_Surface* surface = IMG_Load(path);
     if (!surface) return NULL;
@@ -29,10 +29,10 @@ void init_enigme(Enigme *e, SDL_Renderer *renderer) {
         }
     }
     
-    e->win_img = load_texture_transparent("you win.jpg", renderer);
-    e->lose_img = load_texture_transparent("you lose.jpg", renderer);
+    e->win_img = load_texture_transparent("you win.png", renderer);
+    e->lose_img = load_texture_transparent("you lose.png", renderer);
 
-    // تخديم الموسيقى bgmusic.mp3
+   
     e->bgm = Mix_LoadMUS("bgmusic.mp3");
     if (e->bgm != NULL) {
         Mix_PlayMusic(e->bgm, -1);
@@ -40,7 +40,7 @@ void init_enigme(Enigme *e, SDL_Renderer *renderer) {
 
     e->etat = 0;
     e->piece_selectionnee = -1;
-    e->duree_max = 40000; // 40 ثانية
+    e->duree_max = 40000; 
     generer_enigme(e);
 }
 
@@ -91,7 +91,7 @@ void afficher_enigme(Enigme *e, SDL_Renderer *renderer) {
         Uint32 reste = (e->duree_max > temps_ecoule) ? (e->duree_max - temps_ecoule) : 0;
         int bar_w = (reste * 300) / e->duree_max;
         SDL_Rect bar = {250, 20, bar_w, 15};
-        // يولي أحمر في آخر 10 ثواني
+       
         if (reste <= 10000) SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
         else SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
         SDL_RenderFillRect(renderer, &bar);

@@ -1,16 +1,16 @@
 #include "enigme2.h"
 
 int main(int argc, char* argv[]) {
-    // Initialize SDL and SDL_mixer
+    
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) return -1;
     
-    // حل الـ Mixer مع دعم الـ MP3
+   
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) return -1;
 
     SDL_Window *win = SDL_CreateWindow("Matrix Puzzle", 100, 100, 800, 600, 0);
     SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
 
-    // تحميل صوت الـ Hover (hover.wav)
+    
     Mix_Chunk *hover_sound = Mix_LoadWAV("hover.wav");
 
     Enigme e;
@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
                             ev.button.y >= e.pos_pieces[i].y && ev.button.y <= e.pos_pieces[i].y + 150) {
                             
                             e.piece_selectionnee = i;
-                            // تخديم الصوت كي تنزل على قطعة
+                            
                             if (hover_sound) Mix_PlayChannel(-1, hover_sound, 0); 
                             break;
                         }
